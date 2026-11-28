@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Monsters">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <section id="home" class="screen on">
@@ -19,6 +19,9 @@
     <summary>Grown-ups</summary>
     <p>Child's name (saved only on this device): <input id="kid" maxlength="20" autocomplete="off"></p>
     <label><input type="checkbox" id="words"> Let the monsters understand words</label>
+    <p><b>🎤 Be the Voice</b> (the most real and fun): record the lines yourself and the app turns your voice into the monster. Talk fast, loud and silly. Recordings stay on this device, so record on the one he plays with.</p>
+    <p>Monster: <select id="studiowho"></select> <span id="studiostatus"></span></p>
+    <div id="studio"></div>
     <div id="voicepick"></div>
     <p>Lifelike voices (optional, <a href="https://elevenlabs.io" target="_blank" rel="noopener">ElevenLabs</a>): <input id="elkey" type="password" placeholder="Paste ElevenLabs key" autocomplete="off"> <span id="elstatus"></span></p>
     <p>With these on, the monsters' words are sent to ElevenLabs as text, which can include things the AI repeats back. It may cost money. The key stays on this device.</p>
@@ -56,11 +59,12 @@
   </div>
 </section>
 
-<script src="monsters.js?v=11"></script>
-<script src="realism.js?v=11"></script>
-<script src="voices.js?v=11"></script>
-<script src="brain.js?v=11"></script>
-<script src="answers.js?v=11"></script>
-<script src="app.js?v=11"></script>
+<script src="monsters.js?v=12"></script>
+<script src="realism.js?v=12"></script>
+<script src="voices.js?v=12"></script>
+<script src="brain.js?v=12"></script>
+<script src="answers.js?v=12"></script>
+<script src="fun.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

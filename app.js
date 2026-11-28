@@ -126,17 +126,42 @@ function speak(text, v, mine) {
 // Ghidorah lines use "|" so each head says its own part.
 async function say(line, mine = session) {
   const parts = named(line).split('|');
+  bubble.textContent = parts[0];
+  await creatureNoise(who);
   for (let i = 0; i < parts.length && mine === session; i++) {
     const heads = allHeads();
     const target = parts.length > 1 ? [stage.querySelector('.head.h' + (i + 1))] : heads;
     bubble.textContent = parts[i];
     flap(target, true);
-    if (!(await elSpeak(who, i, parts[i], () => mine === session)) && mine === session) await speak(parts[i], M.voices[i % M.voices.length], mine);
+    if (!(await elSpeak(who, i, parts[i], () => mine === session)) && mine === session) {
+      for (const bit of expressive(parts[i], M.voices[i % M.voices.length])) await speak(bit.text, bit, mine);
+    }
     flap(target, false);
   }
 }
 
+async function playRecorded(key, mine) {
+  bubble.textContent = '';
+  flap(allHeads(), true);
+  const ok = await playClip(key, () => mine === session);
+  flap(allHeads(), false);
+  return ok;
+}
+async function turn(kind, mine) {
+  const key = clipFor(who, kind);
+  if (key && (await playRecorded(key, mine))) return;
+  if (mine !== session) return;
+  await say(pick(kind), mine);
+}
+
 async function doRoar(mine) {
+  const key = clipFor(who, 'roar');
+  if (key) {
+    call.classList.add('roaring');
+    const ok = await playRecorded(key, mine);
+    if (mine === session) call.classList.remove('roaring');
+    if (ok) return;
+  }
   call.classList.add('roaring');
   flap(allHeads(), true);
   await wait(bigRoar(M.roar));
@@ -150,7 +175,7 @@ async function act(kind, interrupt = false) {
   if (!M || (busy && !interrupt)) return;
   const mine = interrupt ? ++session : session;
   if (interrupt) {
-    speechSynthesis.cancel(); elStop();
+    speechSynthesis.cancel(); elStop(); clipStop();
     flap(allHeads(), false);
     call.classList.remove('roaring', 'dance');
   }
@@ -173,7 +198,7 @@ async function act(kind, interrupt = false) {
       setTimeout(() => s.remove(), 1300);
       await wait(1200);
     }
-    await say(pick(kind), mine);
+    await turn(kind, mine);
     if (kind === 'dance') { await wait(1500); call.classList.remove('dance'); }
     if (kind === 'roared') await doRoar(mine);
   }
@@ -327,7 +352,7 @@ async function answer() {
   $('callName').textContent = M.name;
   $('clock').textContent = '00:00';
   show('call');
-  speechSynthesis.cancel(); elStop();
+  speechSynthesis.cancel(); elStop(); clipStop();
   speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); // unlock speech from this tap
   const t0 = Date.now();
   clockTimer = setInterval(() => {
@@ -352,7 +377,7 @@ async function answer() {
   navigator.wakeLock?.request('screen').catch(() => {});
   document.documentElement.requestFullscreen?.().catch(() => {});
   micLoop();
-  await say(pick('hello'), mine);
+  await turn('hello', mine);
   if (mine !== session) return;
   bubble.textContent = '';
   busy = false;
@@ -365,7 +390,7 @@ function hangUp() {
   clearInterval(ringTimer);
   clearInterval(clockTimer);
   clearInterval(loopId);
-  speechSynthesis.cancel(); elStop();
+  speechSynthesis.cancel(); elStop(); clipStop();
   stopRec();
   stream?.getTracks().forEach((t) => t.stop());
   stream = null;
@@ -389,9 +414,9 @@ $('hang').onpointerdown = () => {
     $('hang').classList.remove('holding');
     const mine = ++session;
     busy = true;
-    speechSynthesis.cancel(); elStop();
+    speechSynthesis.cancel(); elStop(); clipStop();
     stopRec();
-    await say(pick('bye'), mine);
+    await turn('bye', mine);
     if (mine === session) hangUp();
   }, 1000);
 };
