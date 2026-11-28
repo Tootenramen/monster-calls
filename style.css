@@ -59,6 +59,15 @@ h1{font-size:clamp(28px,6vw,56px);text-align:center}
 @keyframes lean{50%{transform:rotate(-2.5deg) scale(1.04)}}
 .dance .body{animation:dance .6s ease-in-out infinite}
 @keyframes dance{25%{transform:rotate(-9deg) translateY(-20px)}75%{transform:rotate(9deg) translateY(-20px)}}
+/* living-creature touches */
+.roaring #call, #call.roaring{background:#000}
+#call.roaring::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 48%,#aef4ffcc 0,#27c4ff66 18%,transparent 55%);mix-blend-mode:screen;animation:blast .35s ease-in-out infinite alternate}
+#call.roaring[data-who="kong"]::after{background:radial-gradient(circle at 50% 50%,#ffd9a066 0,#ff7a2f33 25%,transparent 60%)}
+#call.roaring[data-who="ghidorah"]::after{background:radial-gradient(circle at 50% 35%,#fffbd0cc 0,#ffd21f66 20%,transparent 58%)}
+#call.roaring[data-who="mecha"]::after{background:radial-gradient(circle at 50% 60%,#ffb0a0cc 0,#ff2b1f66 20%,transparent 58%)}
+@keyframes blast{to{opacity:.45}}
+#stage{animation:handheld 7s ease-in-out infinite}
+@keyframes handheld{25%{transform:translate(3px,-2px) scale(1.012)}55%{transform:translate(-3px,3px) scale(1.022)}80%{transform:translate(2px,2px) scale(1.008)}}
 .roaring #stage{animation:shake .09s infinite}
 .roaring #stage .body{animation:none;transform:scale(1.18)}
 @keyframes shake{25%{transform:translate(-9px,5px)}75%{transform:translate(9px,-5px)}}

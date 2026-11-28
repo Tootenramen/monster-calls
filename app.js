@@ -139,7 +139,7 @@ async function say(line, mine = session) {
 async function doRoar(mine) {
   call.classList.add('roaring');
   flap(allHeads(), true);
-  await wait(roarSound(M.roar));
+  await wait(bigRoar(M.roar));
   flap(allHeads(), false);
   call.classList.remove('roaring');
   if (mine === session) bubble.textContent = '';
@@ -323,6 +323,7 @@ async function answer() {
   busy = true;
   aiReset();
   stage.innerHTML = M.art('s-' + who);
+  call.dataset.who = who;
   $('callName').textContent = M.name;
   $('clock').textContent = '00:00';
   show('call');

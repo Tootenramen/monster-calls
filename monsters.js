@@ -2,9 +2,16 @@
 // Every word a monster can say is in this file. Edit freely.
 // Lines call him Santo. The name box under Grown-ups can change it.
 
-const eye = (x, y, r, iris) => `<g class="eye"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#111" stroke-width="4"/>
-<circle cx="${x}" cy="${y + 3}" r="${r * .55}" fill="${iris}"/><circle cx="${x}" cy="${y + 3}" r="${r * .3}" fill="#111"/>
-<circle cx="${x + r * .2}" cy="${y - r * .2}" r="${r * .18}" fill="#fff"/></g>`;
+const eye = (x, y, r, iris) => {
+  const slit = !['#7a4a1e', '#ff1a1a'].includes(iris); // apes and robots have round pupils
+  return `<g class="eye"><ellipse cx="${x}" cy="${y}" rx="${r * 1.02}" ry="${r * .78}" fill="#07090a"/>
+<ellipse cx="${x}" cy="${y + r * .06}" rx="${r * .82}" ry="${r * .56}" fill="${iris}"/>
+<ellipse cx="${x}" cy="${y + r * .2}" rx="${r * .6}" ry="${r * .3}" fill="#fff" opacity=".18"/>
+<ellipse cx="${x}" cy="${y + r * .06}" rx="${slit ? r * .13 : r * .32}" ry="${slit ? r * .5 : r * .32}" fill="#050505"/>
+<circle cx="${x + r * .27}" cy="${y - r * .14}" r="${r * .14}" fill="#fff"/>
+<circle cx="${x - r * .24}" cy="${y + r * .26}" r="${r * .07}" fill="#fff" opacity=".8"/>
+<path d="M${x - r * 1.12} ${y - r * .18} Q${x} ${y - r * 1.15} ${x + r * 1.12} ${y - r * .18}" fill="none" stroke="#07090a" stroke-width="${r * .3}" stroke-linecap="round"/></g>`;
+};
 
 // Mouth: the .jaw group scales open and closed while talking.
 const mouth = (x, y, w, h) => `<g class="jaw"><path d="M${x - w} ${y} Q${x} ${y - 8} ${x + w} ${y} Q${x + w * .8} ${y + h} ${x} ${y + h} Q${x - w * .8} ${y + h} ${x - w} ${y}Z" fill="#5a0f1c" stroke="#111" stroke-width="5"/>
