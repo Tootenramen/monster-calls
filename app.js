@@ -400,7 +400,6 @@ $('hang').onpointerup = $('hang').onpointerleave = $('hang').onpointercancel = (
 document.oncontextmenu = (e) => e.preventDefault();
 speechSynthesis.getVoices();
 
-// Opening the page: a random monster is already calling. A tap anywhere switches the ringtone on.
+// Opening the page: Godzilla is already calling. A tap anywhere switches the ringtone on.
 $('ringing').onpointerdown = () => ctx();
-const callers = Object.keys(MONSTERS);
-ring(callers[Math.floor(Math.random() * callers.length)]);
+ring('godzilla');
