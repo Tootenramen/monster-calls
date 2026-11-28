@@ -33,6 +33,9 @@ for (const [key, m] of Object.entries(MONSTERS)) {
 $('words').checked = localStorage.getItem('words') !== '0';
 $('words').onchange = (e) => localStorage.setItem('words', e.target.checked ? '1' : '0');
 
+$('elkey').value = elKey();
+$('elkey').onchange = (e) => { localStorage.setItem('elKey', e.target.value.trim()); $('elstatus').textContent = ''; buildVoiceSettings(); };
+buildVoiceSettings();
 $('aikey').value = aiKey();
 $('aikey').onchange = (e) => {
   localStorage.setItem('aiKey', e.target.value.trim());
@@ -105,15 +108,11 @@ const allHeads = () => {
   return h.length ? h : [stage];
 };
 
-function voice() {
-  const v = speechSynthesis.getVoices().filter((x) => x.lang.startsWith('en'));
-  return v.find((x) => /david|guy|daniel|male/i.test(x.name) && !/female/i.test(x.name)) || v[0] || null;
-}
 function speak(text, v, mine) {
   return new Promise((done) => {
     if (mine !== session) return done();
     const u = new SpeechSynthesisUtterance(text);
-    u.voice = voice();
+    u.voice = deviceVoice(who);
     u.pitch = v.pitch;
     u.rate = v.rate;
     const end = () => { clearTimeout(guard); done(); };
@@ -131,7 +130,7 @@ async function say(line, mine = session) {
     const target = parts.length > 1 ? [stage.querySelector('.head.h' + (i + 1))] : heads;
     bubble.textContent = parts[i];
     flap(target, true);
-    await speak(parts[i], M.voices[i % M.voices.length], mine);
+    if (!(await elSpeak(who, i, parts[i], () => mine === session)) && mine === session) await speak(parts[i], M.voices[i % M.voices.length], mine);
     flap(target, false);
   }
 }
@@ -150,7 +149,7 @@ async function act(kind, interrupt = false) {
   if (!M || (busy && !interrupt)) return;
   const mine = interrupt ? ++session : session;
   if (interrupt) {
-    speechSynthesis.cancel();
+    speechSynthesis.cancel(); elStop();
     flap(allHeads(), false);
     call.classList.remove('roaring', 'dance');
   }
@@ -244,7 +243,7 @@ function micLoop() {
       if (!heard) statusEl.textContent = '🎤 I hear you!';
     } else {
       noise = noise * .97 + level * .03;
-      if (talkingSince && now - lastLoud > 1100) {
+      if (talkingSince && now - lastLoud > 1600) {
         if (lastLoud - talkingSince < 200 && !heard) { talkingSince = 0; peak = 0; loudMs = 0; return; } // a bump, not a voice
         reply();
       } else if (!talkingSince && now - quietSince > 12000) act('quiet');
@@ -253,6 +252,10 @@ function micLoop() {
   }, 60);
 }
 function reply() {
+  if (heard && !aiKey()) {
+    const answer = localAnswer(who, heard);
+    if (answer) return answerWith(answer);
+  }
   if (heard && aiKey()) {
     // Buttons-style commands stay scripted and instant.
     const cmd = KEYWORDS.find(([re, k]) => ['bye', 'roar', 'dance'].includes(k) && re.test(heard) && heard.split(/\s+/).length <= 4);
@@ -286,6 +289,19 @@ async function think(words) {
   listen();
 }
 
+async function answerWith(text) {
+  const mine = session;
+  busy = true;
+  stopRec();
+  call.classList.remove('listening');
+  statusEl.textContent = '';
+  await say(text, mine);
+  if (mine !== session) return;
+  bubble.textContent = '';
+  busy = false;
+  listen();
+}
+
 // ---------- call flow ----------
 function ring(key) {
   who = key;
@@ -309,7 +325,7 @@ async function answer() {
   $('callName').textContent = M.name;
   $('clock').textContent = '00:00';
   show('call');
-  speechSynthesis.cancel();
+  speechSynthesis.cancel(); elStop();
   speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); // unlock speech from this tap
   const t0 = Date.now();
   clockTimer = setInterval(() => {
@@ -347,7 +363,7 @@ function hangUp() {
   clearInterval(ringTimer);
   clearInterval(clockTimer);
   clearInterval(loopId);
-  speechSynthesis.cancel();
+  speechSynthesis.cancel(); elStop();
   stopRec();
   stream?.getTracks().forEach((t) => t.stop());
   stream = null;
@@ -371,7 +387,7 @@ $('hang').onpointerdown = () => {
     $('hang').classList.remove('holding');
     const mine = ++session;
     busy = true;
-    speechSynthesis.cancel();
+    speechSynthesis.cancel(); elStop();
     stopRec();
     await say(pick('bye'), mine);
     if (mine === session) hangUp();

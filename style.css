@@ -8,7 +8,9 @@ button{border:0;cursor:pointer;font:inherit;color:#fff;touch-action:manipulation
 h1{font-size:clamp(28px,6vw,56px);text-align:center}
 .sub{opacity:.8;margin:8px 0 3vh;font-size:20px}
 #contacts{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
-#aikey,#aitest{font:inherit;padding:6px 10px;border-radius:8px;border:0;user-select:text;-webkit-user-select:text}
+#voicepick select,#voicepick button,#elkey,#grownups a{max-width:100%;color:#000}
+#grownups a{color:#8ecbff}
+#voicepick select,#voicepick button,#elkey,#aikey,#aitest{font:inherit;padding:6px 10px;border-radius:8px;border:0;user-select:text;-webkit-user-select:text}
 #aitest{background:#30d158}
 #meter{position:absolute;bottom:108px;width:160px;height:6px;border-radius:3px;background:#0008;overflow:hidden}
 #meter i{display:block;height:100%;width:0;background:#30d158}

@@ -57,7 +57,7 @@ ${head(130, 250, 1)}${head(370, 250, 3)}${head(250, 165, 2)}
 
 const MONSTERS = {
   godzilla: {
-    name: 'Godzilla', art: godzillaArt, voices: [{ pitch: .35, rate: .85 }], roar: { f: 95, len: 2.0 },
+    name: 'Godzilla', art: godzillaArt, voices: [{ pitch: .8, rate: .98 }], roar: { f: 95, len: 2.0 },
     hello: ['Ohhh! It is Santooooo! Lets gooo! What is up, duuude? How you doing?! It is your buddy Godzilla! Stomp stomp, I am so happy!'],
     chat: ['No way, dude! That is AWESOME!', 'Santo, my main dude! Tail high five! Whap!', 'Lets gooo! You are the coolest friend ever!', 'You are my best buddy, Santo.', 'I love talking with my friend Santo!', 'Whoa, really? Tell me more!', 'Ha ha ha! You are so funny, Santo.', 'My big lizard ears heard you!', 'That is awesome! What did you do today?', 'Hmm, Godzilla likes that. What is your favorite color?', 'Can you show me your biggest roar?', 'Show me your muscles! Wow, so strong!'],
     quiet: ['Santo? Are you still there?', 'Psst. Can you roar like me?', 'I am wiggling my tail. Can you wiggle too?'],
@@ -69,7 +69,7 @@ const MONSTERS = {
     bye: ['Bye bye, Santo! Stomp you later!'],
   },
   kong: {
-    name: 'King Kong', art: kongArt, voices: [{ pitch: .6, rate: .95 }], roar: { f: 150, len: 1.6, chest: true },
+    name: 'King Kong', art: kongArt, voices: [{ pitch: .9, rate: 1.05 }], roar: { f: 150, len: 1.6, chest: true },
     hello: ['Ohhh! It is Santooooo! Lets gooo! What is up, duuude? How you doing?! It is your buddy Kong! Ooh ooh ah ah!'],
     chat: ['Duuude! No way! That is so cool!', 'Santo, my best bud! Fist bump! Boom!', 'Lets gooo! I love hanging out with you!', 'I am so happy you called me, friend!', 'What made you smile today, Santo?', 'Ooh ooh! I like that!', 'Wow, Santo, you are so smart.', 'Kong is listening. Tell me more!', 'Ha ha! That tickles my brain!', 'What is your favorite animal?', 'Can you beat your chest like me?', 'High five! SMACK! Nice one!'],
     quiet: ['Santo? Where did you go? Peekaboo!', 'Can you make a funny face for Kong?', 'Pat your head, Santo! Kong is doing it too.'],
@@ -81,7 +81,7 @@ const MONSTERS = {
     bye: ['Bye bye, Santo! Kong is going to take a banana nap!'],
   },
   ghidorah: {
-    name: 'King Ghidorah', art: ghidorahArt, voices: [{ pitch: 1.5, rate: 1.1 }, { pitch: .7, rate: .95 }, { pitch: 1.9, rate: 1.15 }], roar: { f: 420, len: 1.8, screech: true },
+    name: 'King Ghidorah', art: ghidorahArt, voices: [{ pitch: 1.15, rate: 1.12 }, { pitch: .85, rate: 1.02 }, { pitch: 1.3, rate: 1.15 }], roar: { f: 420, len: 1.8, screech: true },
     hello: ['Ohhh! It is Santooooo!|Lets gooo! What is up, duuude?|How you doing?!'],
     chat: ['No way, dude!|No WAY!|Way!', 'Triple high five!|Boom boom!|Hey, I do not have hands!', 'Santo is the coolest!|Our coolest friend!|Lets gooo!', 'You are our friend!|Our best friend!|Our best, best, best friend!', 'Ooh, interesting!|Very interesting!|I was not listening. Say it again!', 'I like you, Santo.|No, I like Santo more!|We ALL like Santo!', 'What is your favorite food?|Is it pizza?|I hope it is pizza!', 'Which head is your favorite?|Pick me!|No, pick me, pick me!', 'Tell us more!|Yes, more!|More, more, more!'],
     quiet: ['Santo?|Are you hiding?|Peekaboo! Peekaboo! Peekaboo!', 'Can you count to three?|One for me, two for him,|and three for me!'],
@@ -119,7 +119,7 @@ ${[[170,315],[330,315],[215,125],[285,125],[130,500],[370,500]].map(([x,y]) => `
 ${mouth(250, 290, 78, 82)}</g>`);
 
 MONSTERS.mecha = {
-  name: 'Mechagodzilla', art: mechaArt, voices: [{ pitch: .1, rate: .9 }], roar: { f: 260, len: 1.6, screech: true },
+  name: 'Mechagodzilla', art: mechaArt, voices: [{ pitch: .7, rate: 1 }], roar: { f: 260, len: 1.6, screech: true },
   hello: ['Beep boop! Ohhh! It is Santooooo! Lets gooo! What is up, duuude? How you doing?! My robot heart is going boom boom!'],
   chat: ['Beep beep! No way, dude! Awesomeness level one million!', 'Robot fist bump! Clank! Lets gooo!', 'Friend Santo, you are super duper cool!', 'Beep! That is very cool, Santo.', 'Saving that in my robot memory. You are my friend.', 'Boop boop. Tell me more, buddy!', 'My computer says you are awesome.', 'What did you play today, Santo?', 'Can you do a robot walk with me?'],
   quiet: ['Beep. Santo? My sensors miss you.', 'Can you talk like a robot? Beep boop!'],

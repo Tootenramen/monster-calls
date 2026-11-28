@@ -19,6 +19,9 @@
     <summary>Grown-ups</summary>
     <p>Child's name (saved only on this device): <input id="kid" maxlength="20" autocomplete="off"></p>
     <label><input type="checkbox" id="words"> Let the monsters understand words</label>
+    <div id="voicepick"></div>
+    <p>Lifelike voices (optional, <a href="https://elevenlabs.io" target="_blank" rel="noopener">ElevenLabs</a>): <input id="elkey" type="password" placeholder="Paste ElevenLabs key" autocomplete="off"> <span id="elstatus"></span></p>
+    <p>With these on, the monsters' words are sent to ElevenLabs as text, which can include things the AI repeats back. It may cost money. The key stays on this device.</p>
     <p>AI answers (optional): <input id="aikey" type="password" placeholder="Paste API key" autocomplete="off"> <button id="aitest" type="button">Test</button> <span id="aistatus"></span></p>
     <p>With a key, what the app hears is sent as text to Anthropic to write a reply, and each reply costs a little. AI can make mistakes, so stay nearby. The key is saved only on this device. Use a separate key with a low spending limit. Leave the box empty to turn AI off.</p>
     <p>With this on, the browser may send the audio to its maker (such as Google or Apple) to turn it into text. Off: they only hear <b>when</b> he talks.</p>
@@ -54,7 +57,9 @@
 </section>
 
 <script src="monsters.js"></script>
+<script src="voices.js"></script>
 <script src="brain.js"></script>
+<script src="answers.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
