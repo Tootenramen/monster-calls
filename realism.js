@@ -95,7 +95,7 @@ for (const [key, skins] of Object.entries(SKINS)) {
       </filter>`.replace(/<feImage[^>]*\/>/, '');
     svg = svg.replace('<defs>', '<defs>' + defs);
     // Shading is applied to still body parts only: filtering moving mouths and eyes would slow a tablet.
-    svg = svg.replace('<g class="body">', `<ellipse cx="250" cy="330" rx="230" ry="300" fill="#fff" opacity=".09"/><g class="body">`);
+    svg = svg.replace('<g class="body">', `<ellipse cx="250" cy="330" rx="230" ry="300" fill="#fff" opacity="0"/><g class="body">`);
     if (!key.startsWith('ghid')) svg = svg.replace(/<path d="M(70 620|45 620)/, (m0) => m0.replace('<path ', `<path filter="url(#${id}-solid)" `));
     // vignette behind the character for depth
     return svg.replace('<ellipse cx="250" cy="330"', `<radialGradient id="${id}-vig" cx=".5" cy=".45" r=".7"><stop offset=".45" stop-opacity="0"/><stop offset="1" stop-opacity=".7"/></radialGradient><rect x="-500" width="1500" height="600" fill="url(#${id}-vig)"/><ellipse cx="250" cy="330"`);
