@@ -98,6 +98,7 @@ function roarSound({ f, len, chest, screech }) {
 function flap(heads, on) {
   for (const h of heads) {
     const jaw = h.querySelector('.jaw');
+    if (!jaw) continue; // no monster on screen yet
     clearInterval(jaw.t);
     jaw.style.transform = '';
     if (on) jaw.t = setInterval(() => (jaw.style.transform = `scaleY(${.15 + Math.random() * .85})`), 110);
