@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Santo's Monster Calls</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Monsters">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="home" class="screen on">
+  <h1 id="title">Santo’s Monster Calls</h1>
+  <p class="sub">Who do you want to call?</p>
+  <div id="contacts"></div>
+  <details id="grownups">
+    <summary>Grown-ups</summary>
+    <p>Child's name (saved only on this device): <input id="kid" maxlength="20" autocomplete="off"></p>
+    <label><input type="checkbox" id="words"> Let the monsters understand words</label>
+    <p>AI answers (optional): <input id="aikey" type="password" placeholder="Paste API key" autocomplete="off"> <button id="aitest" type="button">Test</button> <span id="aistatus"></span></p>
+    <p>With a key, what the app hears is sent as text to Anthropic to write a reply, and each reply costs a little. AI can make mistakes, so stay nearby. The key is saved only on this device. Use a separate key with a low spending limit. Leave the box empty to turn AI off.</p>
+    <p>With this on, the browser may send the audio to its maker (such as Google or Apple) to turn it into text. Off: they only hear <b>when</b> he talks.</p>
+    <p>To hang up, <b>hold</b> the red button for one second.</p>
+  </details>
+</section>
+
+<section id="ringing" class="screen">
+  <div id="ringFace" class="face"></div>
+  <h2 id="ringName"></h2>
+  <p>FaceTime video…</p>
+  <div class="row">
+    <button id="decline" class="round red" aria-label="Cancel">✕</button>
+    <button id="answer" class="round green" aria-label="Answer">📹</button>
+  </div>
+</section>
+
+<section id="call" class="screen">
+  <div id="stage"></div>
+  <div id="top"><span id="callName"></span><span id="clock">00:00</span></div>
+  <div id="bubble"></div>
+  <video id="self" autoplay playsinline muted></video>
+  <div id="status"></div>
+  <div id="meter"><i></i></div>
+  <div id="bar">
+    <button class="round fun" data-act="roar" aria-label="Roar">🦖<small>ROAR</small></button>
+    <button class="round fun" data-act="dance" aria-label="Dance">🕺<small>DANCE</small></button>
+    <button class="round fun" data-act="fact" aria-label="Fact">💡<small>FACT</small></button>
+    <button class="round fun" data-act="snack" aria-label="Snack">🍌<small>SNACK</small></button>
+    <button class="round fun" data-act="joke" aria-label="Silly">🤪<small>SILLY</small></button>
+    <button id="hang" class="round red" aria-label="Hang up (hold)">📞<small>HOLD</small></button>
+  </div>
+</section>
+
+<script src="monsters.js"></script>
+<script src="brain.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
